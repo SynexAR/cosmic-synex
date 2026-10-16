@@ -18,8 +18,8 @@ NC_FLAG="-nc"   # first pass: no clean, reuses cached target/. For clean final b
 
 # Synex package version: all packages are versioned by the superproject tag,
 # not by each component's internal changelog. Bump this on every COSMIC release.
-SYNEX_VERSION="1.8.0+synex1"
-SYNEX_MESSAGE="Rebuild for COSMIC epoch-1.8.0"
+SYNEX_VERSION="1.10.0+synex1+sr1"
+SYNEX_MESSAGE="Rebuild for COSMIC epoch-1.10.0"
 export DEBEMAIL="root@synex.ar"
 export DEBFULLNAME="Synex Team"
 
@@ -41,8 +41,9 @@ ALL_COMPONENTS=(
   cosmic-workspaces-epoch
   cosmic-bg
   cosmic-osd
+  cosmic-osk
   cosmic-notifications
-  cosmic-applibrary
+  cosmic-app-library
   cosmic-idle
   cosmic-screenshot
   cosmic-settings
@@ -51,6 +52,7 @@ ALL_COMPONENTS=(
   cosmic-edit
   cosmic-store
   cosmic-player
+  cosmic-viewer
   cosmic-initial-setup
   cosmic-monitor
 )
