@@ -1,11 +1,10 @@
-From 50ed9eb482bd5f8ce7df22d03df8a985837d4451 Mon Sep 17 00:00:00 2001
+From c6ff5940f5d1bdb39ca67675969e1b2a5449de99 Mon Sep 17 00:00:00 2001
 From: Bruno Ernesto Russo <root@synex.ar>
 Date: Wed, 24 Jun 2026 22:48:17 -0300
 Subject: [PATCH 1/2] Synex: apply Synex branding (nm-connection-editor, orange
  theme, Inter/Hack fonts)
 
 ---
- debian/control                                |  2 +-
  debian/install                                |  1 +
  .../v1/accent                                 |  6 +-
  .../v1/active_hint                            |  2 +-
@@ -44,23 +43,10 @@ Subject: [PATCH 1/2] Synex: apply Synex branding (nm-connection-editor, orange
  .../v1/warning_button                         | 28 +++----
  .../com.system76.CosmicTk/v1/interface_font   |  6 ++
  .../com.system76.CosmicTk/v1/monospace_font   |  6 ++
- 39 files changed, 689 insertions(+), 671 deletions(-)
+ 38 files changed, 688 insertions(+), 670 deletions(-)
  create mode 100644 resources/default_schema/com.system76.CosmicTk/v1/interface_font
  create mode 100644 resources/default_schema/com.system76.CosmicTk/v1/monospace_font
 
-diff --git a/debian/control b/debian/control
-index 703a847..cc4dc5b 100644
---- a/debian/control
-+++ b/debian/control
-@@ -31,7 +31,7 @@ Depends:
-     cosmic-settings-daemon,
-     gettext,
-     iso-codes,
--    network-manager-gnome,
-+    nm-connection-editor,
-     network-manager-openvpn,
-     network-manager-openvpn-gnome,
-     xkb-data,
 diff --git a/debian/install b/debian/install
 index b4f2464..a0cf5f5 100644
 --- a/debian/install
@@ -2879,7 +2865,7 @@ index 0000000..491cde9
 2.53.0
 
 
-From dfa13f99d81ed59f0f80c0d2d604880e5a596692 Mon Sep 17 00:00:00 2001
+From 9723b63aef63f18750913cbc506dc78313aab1be Mon Sep 17 00:00:00 2001
 From: Bruno Ernesto Russo <root@synex.ar>
 Date: Mon, 27 Jul 2026 23:28:22 -0300
 Subject: [PATCH 2/2] Synex: apply orange accent to v2 theme schema (COSMIC
