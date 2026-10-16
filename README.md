@@ -2,7 +2,7 @@
 
 *Español: [README.es.md](README.es.md)*
 
-Patches and packaging tooling for the **COSMIC** desktop on **Synex GNU/Linux** (Debian 13 "Trixie" base).
+Patches and packaging tooling for the **COSMIC** desktop on **Synex GNU/Linux**.
 
 This repository **does not contain COSMIC's source code**. It only holds the patches that adapt COSMIC for Debian/Synex and the scripts that automate downloading, patching and building it. COSMIC's source is fetched from [System76's official repository](https://github.com/pop-os/cosmic-epoch) at build time.
 
@@ -58,9 +58,16 @@ The resulting packages are placed in `cosmic-epoch/synex-debs/`.
 
 ## Version
 
-The patches are generated against the **`epoch-1.8.0`** tag of cosmic-epoch. The target version is defined by the `COSMIC_TAG` variable in `apply-patches.sh`.
+The patches are generated against the **`epoch-1.10.0`** tag of cosmic-epoch. The target version is defined by the `COSMIC_TAG` variable in `apply-patches.sh`.
 
-All packages are versioned by the superproject tag (`X.Y.Z+synexN`), not by each component's internal changelog. The version is applied at build time via `dch`, defined in the `SYNEX_VERSION` variable of `build-cosmic-debs.sh`. To use your own versioning, edit that variable.
+The same scripts serve both Synex branches: stable and semi-rolling. This repository always tracks the most recent packaged COSMIC version, which is released to semi-rolling first and later promoted to stable.
+
+All packages are versioned by the superproject tag, not by each component's internal changelog:
+
+- Stable: `X.Y.Z+synexN`
+- Semi-rolling: `X.Y.Z+synexN+srN`
+
+The version is applied at build time via `dch`, defined in the `SYNEX_VERSION` variable of `build-cosmic-debs.sh`. To build for stable, drop the `+srN` suffix. To use your own versioning, edit that variable. To rebuild an older version, check out the corresponding git tag.
 
 ## Maintenance
 

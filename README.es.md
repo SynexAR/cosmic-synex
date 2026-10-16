@@ -2,7 +2,7 @@
 
 *English: [README.md](README.md)*
 
-Parches y herramientas de empaquetado del escritorio **COSMIC** para **Synex GNU/Linux** (base Debian 13 «Trixie»).
+Parches y herramientas de empaquetado del escritorio **COSMIC** para **Synex GNU/Linux**.
 
 Este repositorio **no contiene el código de COSMIC**. Contiene únicamente los parches que adaptan COSMIC para Debian/Synex y los scripts que automatizan su descarga, parcheo y construcción. El código de COSMIC se descarga desde el repositorio oficial de [System76](https://github.com/pop-os/cosmic-epoch) al momento de construir.
 
@@ -58,9 +58,16 @@ Los paquetes resultantes quedan en `cosmic-epoch/synex-debs/`.
 
 ## Versión
 
-Los parches están generados sobre el tag **`epoch-1.8.0`** de cosmic-epoch. La versión objetivo se define en la variable `COSMIC_TAG` de `apply-patches.sh`.
+Los parches están generados sobre el tag **`epoch-1.10.0`** de cosmic-epoch. La versión objetivo se define en la variable `COSMIC_TAG` de `apply-patches.sh`.
 
-Todos los paquetes se versionan según el tag del superproyecto (`X.Y.Z+synexN`), no según el changelog interno de cada componente. La versión se aplica en el momento de la construcción mediante `dch`, definida en la variable `SYNEX_VERSION` de `build-cosmic-debs.sh`. Para usar tu propio versionado, editá esa variable.
+Los mismos scripts sirven para las dos ramas de Synex: estable y semi-rolling. Este repositorio sigue siempre la versión más reciente de COSMIC empaquetada, que se publica primero en semi-rolling y luego pasa a estable.
+
+Todos los paquetes se versionan según el tag del superproyecto, no según el changelog interno de cada componente:
+
+- Estable: `X.Y.Z+synexN`
+- Semi-rolling: `X.Y.Z+synexN+srN`
+
+La versión se aplica en el momento de la construcción mediante `dch`, definida en la variable `SYNEX_VERSION` de `build-cosmic-debs.sh`. Para construir para estable, quitá el sufijo `+srN`. Para usar tu propio versionado, editá esa variable. Para reconstruir una versión anterior, usá el tag de git correspondiente.
 
 ## Mantenimiento
 
