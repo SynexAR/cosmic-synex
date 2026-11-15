@@ -58,7 +58,7 @@ The resulting packages are placed in `cosmic-epoch/synex-debs/`.
 
 ## Version
 
-The patches are generated against the **`epoch-1.10.0`** tag of cosmic-epoch. The target version is defined by the `COSMIC_TAG` variable in `apply-patches.sh`.
+The patches are generated against the **`epoch-1.11.0`** tag of cosmic-epoch. The target version is defined by the `COSMIC_TAG` variable in `apply-patches.sh`.
 
 The same scripts serve both Synex branches: stable and semi-rolling. This repository always tracks the most recent packaged COSMIC version, which is released to semi-rolling first and later promoted to stable.
 
