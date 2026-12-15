@@ -1,11 +1,9 @@
-From c6ff5940f5d1bdb39ca67675969e1b2a5449de99 Mon Sep 17 00:00:00 2001
+From e1481f05a910be7909dc6043777e63d700064010 Mon Sep 17 00:00:00 2001
 From: Bruno Ernesto Russo <root@synex.ar>
 Date: Wed, 24 Jun 2026 22:48:17 -0300
-Subject: [PATCH 1/2] Synex: apply Synex branding (nm-connection-editor, orange
- theme, Inter/Hack fonts)
+Subject: [PATCH 1/3] Synex: apply orange accent to v1 theme schema
 
 ---
- debian/install                                |  1 +
  .../v1/accent                                 |  6 +-
  .../v1/active_hint                            |  2 +-
  .../com.system76.CosmicTheme.Dark/v1/accent   | 64 +++++++--------
@@ -41,22 +39,8 @@ Subject: [PATCH 1/2] Synex: apply Synex branding (nm-connection-editor, orange
  .../v1/text_button                            | 44 +++++-----
  .../com.system76.CosmicTheme.Light/v1/warning | 30 +++----
  .../v1/warning_button                         | 28 +++----
- .../com.system76.CosmicTk/v1/interface_font   |  6 ++
- .../com.system76.CosmicTk/v1/monospace_font   |  6 ++
- 38 files changed, 688 insertions(+), 670 deletions(-)
- create mode 100644 resources/default_schema/com.system76.CosmicTk/v1/interface_font
- create mode 100644 resources/default_schema/com.system76.CosmicTk/v1/monospace_font
+ 35 files changed, 675 insertions(+), 670 deletions(-)
 
-diff --git a/debian/install b/debian/install
-index b4f2464..a0cf5f5 100644
---- a/debian/install
-+++ b/debian/install
-@@ -40,4 +40,5 @@
- /usr/share/cosmic/com.system76.CosmicTheme.Light.Builder
- /usr/share/cosmic/com.system76.CosmicTheme.Mode
- /usr/share/cosmic/com.system76.CosmicComp/v1/input_touchpad
-+/usr/share/cosmic/com.system76.CosmicTk
- /usr/share/icons/hicolor
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark.Builder/v1/accent b/resources/default_schema/com.system76.CosmicTheme.Dark.Builder/v1/accent
 index 2dddf1b..e03f7d8 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Dark.Builder/v1/accent
@@ -2835,52 +2819,27 @@ index 44429b5..a977eb8 100644
          blue: 0.99999994,
          alpha: 0.5,
      ),
-diff --git a/resources/default_schema/com.system76.CosmicTk/v1/interface_font b/resources/default_schema/com.system76.CosmicTk/v1/interface_font
-new file mode 100644
-index 0000000..753cfa8
---- /dev/null
-+++ b/resources/default_schema/com.system76.CosmicTk/v1/interface_font
-@@ -0,0 +1,6 @@
-+(
-+    family: "Inter",
-+    weight: Normal,
-+    stretch: Normal,
-+    style: Normal,
-+)
-\ No newline at end of file
-diff --git a/resources/default_schema/com.system76.CosmicTk/v1/monospace_font b/resources/default_schema/com.system76.CosmicTk/v1/monospace_font
-new file mode 100644
-index 0000000..491cde9
---- /dev/null
-+++ b/resources/default_schema/com.system76.CosmicTk/v1/monospace_font
-@@ -0,0 +1,6 @@
-+(
-+    family: "Hack",
-+    weight: Normal,
-+    stretch: Normal,
-+    style: Normal,
-+)
-\ No newline at end of file
 -- 
 2.53.0
 
 
-From 9723b63aef63f18750913cbc506dc78313aab1be Mon Sep 17 00:00:00 2001
+From 2342dcc6047e6a3c67fa24c5a0a4500eceb5c37c Mon Sep 17 00:00:00 2001
 From: Bruno Ernesto Russo <root@synex.ar>
-Date: Mon, 27 Jul 2026 23:28:22 -0300
-Subject: [PATCH 2/2] Synex: apply orange accent to v2 theme schema (COSMIC
- 1.3.0)
+Date: Tue, 15 Dec 2026 00:09:23 -0300
+Subject: [PATCH 2/3] Synex: apply orange accent to v2 theme schema (COSMIC
+ 1.12.0)
 
 ---
  .../v2/palette                                |  2 +-
- .../com.system76.CosmicTheme.Dark/v2/accent   | 18 ++++++++---------
+ .../com.system76.CosmicTheme.Dark/v2/accent   | 20 +++++++++----------
  .../v2/accent_button                          | 18 ++++++++---------
  .../v2/background                             |  4 ++--
  .../com.system76.CosmicTheme.Dark/v2/button   |  4 ++--
  .../v2/destructive                            |  4 ++--
  .../v2/destructive_button                     |  4 ++--
  .../v2/icon_button                            |  4 ++--
- .../v2/link_button                            |  8 ++++----
+ .../v2/link_button                            | 10 +++++-----
+ .../v2/list_button                            |  4 ++--
  .../com.system76.CosmicTheme.Dark/v2/palette  |  2 +-
  .../com.system76.CosmicTheme.Dark/v2/primary  |  4 ++--
  .../v2/secondary                              |  4 ++--
@@ -2900,7 +2859,8 @@ Subject: [PATCH 2/2] Synex: apply orange accent to v2 theme schema (COSMIC
  .../v2/destructive                            |  4 ++--
  .../v2/destructive_button                     |  4 ++--
  .../v2/icon_button                            |  4 ++--
- .../v2/link_button                            |  8 ++++----
+ .../v2/link_button                            | 10 +++++-----
+ .../v2/list_button                            |  4 ++--
  .../com.system76.CosmicTheme.Light/v2/palette |  2 +-
  .../com.system76.CosmicTheme.Light/v2/primary |  4 ++--
  .../v2/secondary                              |  4 ++--
@@ -2912,13 +2872,13 @@ Subject: [PATCH 2/2] Synex: apply orange accent to v2 theme schema (COSMIC
  .../v2/transparent_secondary                  |  4 ++--
  .../com.system76.CosmicTheme.Light/v2/warning |  4 ++--
  .../v2/warning_button                         |  4 ++--
- 40 files changed, 115 insertions(+), 115 deletions(-)
+ 42 files changed, 122 insertions(+), 122 deletions(-)
 
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark.Builder/v2/palette b/resources/default_schema/com.system76.CosmicTheme.Dark.Builder/v2/palette
-index 16e8c50..b396540 100644
+index da1a6b4..1502662 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Dark.Builder/v2/palette
 +++ b/resources/default_schema/com.system76.CosmicTheme.Dark.Builder/v2/palette
-@@ -16,7 +16,7 @@
+@@ -16,7 +16,7 @@ Dark((
      neutral_8: "#BEBEBEFF",
      neutral_9: "#DEDEDEFF",
      neutral_10: "#FFFFFFFF",
@@ -2928,7 +2888,7 @@ index 16e8c50..b396540 100644
      accent_purple: "#E79CFEFF",
      accent_pink: "#FF9CB1FF",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/accent b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/accent
-index 5519c3b..08f579c 100644
+index 5519c3b..46aaa8c 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/accent
 +++ b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/accent
 @@ -1,14 +1,14 @@
@@ -2948,16 +2908,17 @@ index 5519c3b..08f579c 100644
      divider: "#000000FF",
      on: "#000000FF",
 -    disabled: "#63D0DFFF",
-+    disabled: "#F8671AFF",
-     on_disabled: "#326870FF",
+-    on_disabled: "#326870FF",
 -    border: "#63D0DFFF",
 -    disabled_border: "#63D0DF80",
++    disabled: "#F8671AFF",
++    on_disabled: "#7C330DFF",
 +    border: "#F8671AFF",
 +    disabled_border: "#F8671A80",
  )
 \ No newline at end of file
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/accent_button b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/accent_button
-index 0e79e51..131cbe3 100644
+index 39f99b7..4f73123 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/accent_button
 +++ b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/accent_button
 @@ -1,14 +1,14 @@
@@ -2975,10 +2936,10 @@ index 0e79e51..131cbe3 100644
 +    selected_text: "#F8671AFF",
 +    focus: "#F8671AFF",
      divider: "#030303FF",
-     on: "#000000FF",
+     on: "#030303FF",
 -    disabled: "#63D0DFFF",
 +    disabled: "#F8671AFF",
-     on_disabled: "#00000080",
+     on_disabled: "#03030380",
 -    border: "#63D0DFFF",
 -    disabled_border: "#63D0DF80",
 +    border: "#F8671AFF",
@@ -2986,7 +2947,7 @@ index 0e79e51..131cbe3 100644
  )
 \ No newline at end of file
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/background b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/background
-index 8568268..5f8e7a2 100644
+index 8543f87..7937ae9 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/background
 +++ b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/background
 @@ -5,8 +5,8 @@
@@ -2997,11 +2958,11 @@ index 8568268..5f8e7a2 100644
 -        focus: "#63D0DFFF",
 +        selected_text: "#F8671AFF",
 +        focus: "#F8671AFF",
-         divider: "#C0C0C033",
-         on: "#C0C0C0FF",
+         divider: "#FFFFFF33",
+         on: "#FFFFFFFF",
          disabled: "#2E2E2E80",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/button b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/button
-index ea09e2d..413ca52 100644
+index fa5387e..de6d425 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/button
 +++ b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/button
 @@ -3,8 +3,8 @@
@@ -3012,8 +2973,8 @@ index ea09e2d..413ca52 100644
 -    focus: "#63D0DFFF",
 +    selected_text: "#F8671AFF",
 +    focus: "#F8671AFF",
-     divider: "#C0C0C033",
-     on: "#C0C0C0FF",
+     divider: "#FFFFFF33",
+     on: "#FFFFFFFF",
      disabled: "#9E9E9E20",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/destructive b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/destructive
 index 428c1d1..c858681 100644
@@ -3061,10 +3022,10 @@ index cb5fa87..9e77ce1 100644
      on: "#BEBEBEFF",
      disabled: "#00000000",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/link_button b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/link_button
-index eec0dff..346b752 100644
+index eec0dff..16e1c4a 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/link_button
 +++ b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/link_button
-@@ -3,10 +3,10 @@
+@@ -3,12 +3,12 @@
      hover: "#00000000",
      pressed: "#00000000",
      selected: "#00000000",
@@ -3077,10 +3038,29 @@ index eec0dff..346b752 100644
 +    divider: "#F8671A33",
 +    on: "#F8671AFF",
      disabled: "#00000000",
-     on_disabled: "#32687080",
+-    on_disabled: "#32687080",
++    on_disabled: "#7C330D80",
      border: "#BEBEBEFF",
+     disabled_border: "#BEBEBE80",
+ )
+\ No newline at end of file
+diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/list_button b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/list_button
+index 868398d..d733c7b 100644
+--- a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/list_button
++++ b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/list_button
+@@ -3,8 +3,8 @@
+     hover: "#00000000",
+     pressed: "#16161680",
+     selected: "#00000000",
+-    selected_text: "#63D0DFFF",
+-    focus: "#63D0DFFF",
++    selected_text: "#F8671AFF",
++    focus: "#F8671AFF",
+     divider: "#FFFFFF33",
+     on: "#FFFFFFFF",
+     disabled: "#00000000",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/palette b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/palette
-index 16e8c50..b396540 100644
+index 93e4207..922edcf 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/palette
 +++ b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/palette
 @@ -16,7 +16,7 @@
@@ -3093,7 +3073,7 @@ index 16e8c50..b396540 100644
      accent_purple: "#E79CFEFF",
      accent_pink: "#FF9CB1FF",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/primary b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/primary
-index c779f21..e075a83 100644
+index acb75b7..3fb7a0d 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/primary
 +++ b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/primary
 @@ -5,8 +5,8 @@
@@ -3104,11 +3084,11 @@ index c779f21..e075a83 100644
 -        focus: "#63D0DFFF",
 +        selected_text: "#F8671AFF",
 +        focus: "#F8671AFF",
-         divider: "#CACACA33",
-         on: "#CACACAFF",
+         divider: "#FFFFFF33",
+         on: "#FFFFFFFF",
          disabled: "#36363680",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/secondary b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/secondary
-index 069a373..473cce5 100644
+index 1d4db0e..14d4b35 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/secondary
 +++ b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/secondary
 @@ -5,8 +5,8 @@
@@ -3119,8 +3099,8 @@ index 069a373..473cce5 100644
 -        focus: "#63D0DFFF",
 +        selected_text: "#F8671AFF",
 +        focus: "#F8671AFF",
-         divider: "#D0D0D033",
-         on: "#D0D0D0FF",
+         divider: "#FFFFFF33",
+         on: "#FFFFFFFF",
          disabled: "#3B3B3B80",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/success b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/success
 index 8bdbb8b..800695b 100644
@@ -3176,49 +3156,49 @@ index cd17f71..7bb2bc0 100644
  )
 \ No newline at end of file
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/transparent_background b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/transparent_background
-index 8981793..7dca88b 100644
+index 495d66b..9f28f3e 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/transparent_background
 +++ b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/transparent_background
 @@ -5,8 +5,8 @@
-         hover: "#2E2E2E99",
-         pressed: "#2E2E2E99",
-         selected: "#2E2E2E99",
+         hover: "#424242C8",
+         pressed: "#565656CE",
+         selected: "#424242C8",
 -        selected_text: "#63D0DFFF",
 -        focus: "#63D0DFFF",
 +        selected_text: "#F8671AFF",
 +        focus: "#F8671AFF",
-         divider: "#C0C0C033",
-         on: "#C0C0C099",
-         disabled: "#2E2E2E4C",
+         divider: "#FFFFFF33",
+         on: "#FFFFFFFF",
+         disabled: "#2E2E2E61",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/transparent_primary b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/transparent_primary
-index 3f25243..26217b6 100644
+index 6508e0e..3e95198 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/transparent_primary
 +++ b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/transparent_primary
 @@ -5,8 +5,8 @@
-         hover: "#363636E6",
-         pressed: "#363636E6",
-         selected: "#363636E6",
+         hover: "#363636FF",
+         pressed: "#363636FF",
+         selected: "#363636FF",
 -        selected_text: "#63D0DFFF",
 -        focus: "#63D0DFFF",
 +        selected_text: "#F8671AFF",
 +        focus: "#F8671AFF",
-         divider: "#CACACA33",
-         on: "#CACACAE6",
-         disabled: "#36363673",
+         divider: "#FFFFFF33",
+         on: "#FFFFFFFF",
+         disabled: "#36363680",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/transparent_secondary b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/transparent_secondary
-index b2a0ac2..aa977e1 100644
+index 1d4db0e..14d4b35 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/transparent_secondary
 +++ b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/transparent_secondary
 @@ -5,8 +5,8 @@
-         hover: "#3B3B3BFF",
-         pressed: "#3B3B3BFF",
-         selected: "#3B3B3BFF",
+         hover: "#4F4F4FFF",
+         pressed: "#626262FF",
+         selected: "#4F4F4FFF",
 -        selected_text: "#63D0DFFF",
 -        focus: "#63D0DFFF",
 +        selected_text: "#F8671AFF",
 +        focus: "#F8671AFF",
-         divider: "#D0D0D033",
-         on: "#D0D0D0FF",
+         divider: "#FFFFFF33",
+         on: "#FFFFFFFF",
          disabled: "#3B3B3B80",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/warning b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/warning
 index 944161b..c12c587 100644
@@ -3251,7 +3231,7 @@ index e184d57..35b193d 100644
      on: "#000000FF",
      disabled: "#FFA37DFF",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Light.Builder/v2/palette b/resources/default_schema/com.system76.CosmicTheme.Light.Builder/v2/palette
-index 71b3c7d..84eb92c 100644
+index f5be46f..3ec4994 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Light.Builder/v2/palette
 +++ b/resources/default_schema/com.system76.CosmicTheme.Light.Builder/v2/palette
 @@ -16,7 +16,7 @@ Light((
@@ -3294,7 +3274,7 @@ index adea896..5aba5ff 100644
  )
 \ No newline at end of file
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Light/v2/accent_button b/resources/default_schema/com.system76.CosmicTheme.Light/v2/accent_button
-index b9eb27a..088c9b8 100644
+index 9c2fc53..d847057 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Light/v2/accent_button
 +++ b/resources/default_schema/com.system76.CosmicTheme.Light/v2/accent_button
 @@ -1,14 +1,14 @@
@@ -3312,10 +3292,10 @@ index b9eb27a..088c9b8 100644
 +    selected_text: "#F8671AFF",
 +    focus: "#F8671AFF",
      divider: "#DEDEDEFF",
-     on: "#FFFFFFFF",
+     on: "#E1E1E1FF",
 -    disabled: "#00525AFF",
 +    disabled: "#F8671AFF",
-     on_disabled: "#FFFFFF80",
+     on_disabled: "#E1E1E180",
 -    border: "#00525AFF",
 -    disabled_border: "#00525A80",
 +    border: "#F8671AFF",
@@ -3323,22 +3303,22 @@ index b9eb27a..088c9b8 100644
  )
 \ No newline at end of file
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Light/v2/background b/resources/default_schema/com.system76.CosmicTheme.Light/v2/background
-index 70dc626..1cb6ea7 100644
+index 6f14fa9..fc87cd2 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Light/v2/background
 +++ b/resources/default_schema/com.system76.CosmicTheme.Light/v2/background
 @@ -5,8 +5,8 @@
          hover: "#F6F6F6FF",
-         pressed: "#F7F7F7FF",
+         pressed: "#C4C4C4FF",
          selected: "#F6F6F6FF",
 -        selected_text: "#00525AFF",
 -        focus: "#00525AFF",
 +        selected_text: "#F8671AFF",
 +        focus: "#F8671AFF",
-         divider: "#27272733",
-         on: "#272727FF",
+         divider: "#00000033",
+         on: "#000000FF",
          disabled: "#F5F5F580",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Light/v2/button b/resources/default_schema/com.system76.CosmicTheme.Light/v2/button
-index 5b5826a..33cb433 100644
+index bb597fd..8dc2883 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Light/v2/button
 +++ b/resources/default_schema/com.system76.CosmicTheme.Light/v2/button
 @@ -3,8 +3,8 @@
@@ -3349,8 +3329,8 @@ index 5b5826a..33cb433 100644
 -    focus: "#00525AFF",
 +    selected_text: "#F8671AFF",
 +    focus: "#F8671AFF",
-     divider: "#27272733",
-     on: "#272727FF",
+     divider: "#00000033",
+     on: "#000000FF",
      disabled: "#2E2E2E20",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Light/v2/destructive b/resources/default_schema/com.system76.CosmicTheme.Light/v2/destructive
 index a13c718..37b9f0a 100644
@@ -3398,10 +3378,10 @@ index 52138d5..32dd5f9 100644
      on: "#161616FF",
      disabled: "#00000000",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Light/v2/link_button b/resources/default_schema/com.system76.CosmicTheme.Light/v2/link_button
-index 826da6e..f0656da 100644
+index 826da6e..74ed0de 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Light/v2/link_button
 +++ b/resources/default_schema/com.system76.CosmicTheme.Light/v2/link_button
-@@ -3,10 +3,10 @@
+@@ -3,12 +3,12 @@
      hover: "#00000000",
      pressed: "#00000000",
      selected: "#00000000",
@@ -3414,10 +3394,29 @@ index 826da6e..f0656da 100644
 +    divider: "#F8671A33",
 +    on: "#F8671AFF",
      disabled: "#00000000",
-     on_disabled: "#00292D80",
+-    on_disabled: "#00292D80",
++    on_disabled: "#7C330D80",
      border: "#161616FF",
+     disabled_border: "#16161680",
+ )
+\ No newline at end of file
+diff --git a/resources/default_schema/com.system76.CosmicTheme.Light/v2/list_button b/resources/default_schema/com.system76.CosmicTheme.Light/v2/list_button
+index f084b68..d84f75d 100644
+--- a/resources/default_schema/com.system76.CosmicTheme.Light/v2/list_button
++++ b/resources/default_schema/com.system76.CosmicTheme.Light/v2/list_button
+@@ -3,8 +3,8 @@
+     hover: "#00000000",
+     pressed: "#BEBEBE80",
+     selected: "#00000000",
+-    selected_text: "#00525AFF",
+-    focus: "#00525AFF",
++    selected_text: "#F8671AFF",
++    focus: "#F8671AFF",
+     divider: "#00000033",
+     on: "#000000FF",
+     disabled: "#00000000",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Light/v2/palette b/resources/default_schema/com.system76.CosmicTheme.Light/v2/palette
-index 3b9eda9..5f24923 100644
+index de81936..d8e89ce 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Light/v2/palette
 +++ b/resources/default_schema/com.system76.CosmicTheme.Light/v2/palette
 @@ -16,7 +16,7 @@
@@ -3430,7 +3429,7 @@ index 3b9eda9..5f24923 100644
      accent_purple: "#68217CFF",
      accent_pink: "#86043AFF",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Light/v2/primary b/resources/default_schema/com.system76.CosmicTheme.Light/v2/primary
-index 8610d9c..c9c1e35 100644
+index 966af6d..64d6016 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Light/v2/primary
 +++ b/resources/default_schema/com.system76.CosmicTheme.Light/v2/primary
 @@ -5,8 +5,8 @@
@@ -3441,11 +3440,11 @@ index 8610d9c..c9c1e35 100644
 -        focus: "#00525AFF",
 +        selected_text: "#F8671AFF",
 +        focus: "#F8671AFF",
-         divider: "#14141433",
-         on: "#141414FF",
+         divider: "#0B0B0B33",
+         on: "#0B0B0BFF",
          disabled: "#DADADA80",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Light/v2/secondary b/resources/default_schema/com.system76.CosmicTheme.Light/v2/secondary
-index cb87ef0..d6a7148 100644
+index 2942444..db2026d 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Light/v2/secondary
 +++ b/resources/default_schema/com.system76.CosmicTheme.Light/v2/secondary
 @@ -5,8 +5,8 @@
@@ -3456,8 +3455,8 @@ index cb87ef0..d6a7148 100644
 -        focus: "#00525AFF",
 +        selected_text: "#F8671AFF",
 +        focus: "#F8671AFF",
-         divider: "#27272733",
-         on: "#272727FF",
+         divider: "#00000033",
+         on: "#000000FF",
          disabled: "#F5F5F580",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Light/v2/success b/resources/default_schema/com.system76.CosmicTheme.Light/v2/success
 index 0b24f8c..8760d6e 100644
@@ -3513,49 +3512,49 @@ index b95c9c0..41262e4 100644
  )
 \ No newline at end of file
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Light/v2/transparent_background b/resources/default_schema/com.system76.CosmicTheme.Light/v2/transparent_background
-index 8f9a00d..c423562 100644
+index d80349e..040db7b 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Light/v2/transparent_background
 +++ b/resources/default_schema/com.system76.CosmicTheme.Light/v2/transparent_background
 @@ -5,8 +5,8 @@
-         hover: "#F5F5F599",
-         pressed: "#F5F5F599",
-         selected: "#F5F5F599",
+         hover: "#EFEFEFC8",
+         pressed: "#EBEBEBCE",
+         selected: "#EFEFEFC8",
 -        selected_text: "#00525AFF",
 -        focus: "#00525AFF",
 +        selected_text: "#F8671AFF",
 +        focus: "#F8671AFF",
-         divider: "#27272733",
-         on: "#27272799",
-         disabled: "#F5F5F54C",
+         divider: "#00000033",
+         on: "#000000FF",
+         disabled: "#F5F5F561",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Light/v2/transparent_primary b/resources/default_schema/com.system76.CosmicTheme.Light/v2/transparent_primary
-index d1f0b03..399ac84 100644
+index 42b36c3..7358366 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Light/v2/transparent_primary
 +++ b/resources/default_schema/com.system76.CosmicTheme.Light/v2/transparent_primary
 @@ -5,8 +5,8 @@
-         hover: "#DADADAD9",
-         pressed: "#DADADAD9",
-         selected: "#DADADAD9",
+         hover: "#DADADAFF",
+         pressed: "#DADADAFF",
+         selected: "#DADADAFF",
 -        selected_text: "#00525AFF",
 -        focus: "#00525AFF",
 +        selected_text: "#F8671AFF",
 +        focus: "#F8671AFF",
-         divider: "#14141433",
-         on: "#141414D9",
-         disabled: "#DADADA6C",
+         divider: "#0B0B0B33",
+         on: "#0B0B0BFF",
+         disabled: "#DADADA80",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Light/v2/transparent_secondary b/resources/default_schema/com.system76.CosmicTheme.Light/v2/transparent_secondary
-index b8753f1..d757ee0 100644
+index 2942444..db2026d 100644
 --- a/resources/default_schema/com.system76.CosmicTheme.Light/v2/transparent_secondary
 +++ b/resources/default_schema/com.system76.CosmicTheme.Light/v2/transparent_secondary
 @@ -5,8 +5,8 @@
-         hover: "#F5F5F5FF",
-         pressed: "#F5F5F5FF",
-         selected: "#F5F5F5FF",
+         hover: "#F6F6F6FF",
+         pressed: "#F7F7F7FF",
+         selected: "#F6F6F6FF",
 -        selected_text: "#00525AFF",
 -        focus: "#00525AFF",
 +        selected_text: "#F8671AFF",
 +        focus: "#F8671AFF",
-         divider: "#27272733",
-         on: "#272727FF",
+         divider: "#00000033",
+         on: "#000000FF",
          disabled: "#F5F5F580",
 diff --git a/resources/default_schema/com.system76.CosmicTheme.Light/v2/warning b/resources/default_schema/com.system76.CosmicTheme.Light/v2/warning
 index b84809e..387b430 100644
@@ -3587,6 +3586,115 @@ index 695ca71..7dd68ae 100644
      divider: "#000000FF",
      on: "#FFFFFFFF",
      disabled: "#792C00FF",
+-- 
+2.53.0
+
+
+From ac42c921906e9971a7ec925f548da6254662d9af Mon Sep 17 00:00:00 2001
+From: Bruno Ernesto Russo <root@synex.ar>
+Date: Tue, 15 Dec 2026 00:09:37 -0300
+Subject: [PATCH 3/3] Synex: set Inter and Hack as default interface and
+ monospace fonts (v2 theme schema)
+
+---
+ .../com.system76.CosmicTheme.Dark.Builder/v2/font               | 2 +-
+ .../com.system76.CosmicTheme.Dark.Builder/v2/mono_font          | 2 +-
+ resources/default_schema/com.system76.CosmicTheme.Dark/v2/font  | 2 +-
+ .../default_schema/com.system76.CosmicTheme.Dark/v2/mono_font   | 2 +-
+ .../com.system76.CosmicTheme.Light.Builder/v2/font              | 2 +-
+ .../com.system76.CosmicTheme.Light.Builder/v2/mono_font         | 2 +-
+ resources/default_schema/com.system76.CosmicTheme.Light/v2/font | 2 +-
+ .../default_schema/com.system76.CosmicTheme.Light/v2/mono_font  | 2 +-
+ 8 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark.Builder/v2/font b/resources/default_schema/com.system76.CosmicTheme.Dark.Builder/v2/font
+index ae63b8e..753cfa8 100644
+--- a/resources/default_schema/com.system76.CosmicTheme.Dark.Builder/v2/font
++++ b/resources/default_schema/com.system76.CosmicTheme.Dark.Builder/v2/font
+@@ -1,5 +1,5 @@
+ (
+-    family: "Open Sans",
++    family: "Inter",
+     weight: Normal,
+     stretch: Normal,
+     style: Normal,
+diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark.Builder/v2/mono_font b/resources/default_schema/com.system76.CosmicTheme.Dark.Builder/v2/mono_font
+index 767565c..491cde9 100644
+--- a/resources/default_schema/com.system76.CosmicTheme.Dark.Builder/v2/mono_font
++++ b/resources/default_schema/com.system76.CosmicTheme.Dark.Builder/v2/mono_font
+@@ -1,5 +1,5 @@
+ (
+-    family: "Noto Sans Mono",
++    family: "Hack",
+     weight: Normal,
+     stretch: Normal,
+     style: Normal,
+diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/font b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/font
+index c43825b..0a5010a 100644
+--- a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/font
++++ b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/font
+@@ -1,5 +1,5 @@
+ (
+-    family: "Open Sans",
++    family: "Inter",
+     weight: Normal,
+     stretch: Normal,
+     style: Normal,
+diff --git a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/mono_font b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/mono_font
+index 9006084..69f33a9 100644
+--- a/resources/default_schema/com.system76.CosmicTheme.Dark/v2/mono_font
++++ b/resources/default_schema/com.system76.CosmicTheme.Dark/v2/mono_font
+@@ -1,5 +1,5 @@
+ (
+-    family: "Noto Sans Mono",
++    family: "Hack",
+     weight: Normal,
+     stretch: Normal,
+     style: Normal,
+diff --git a/resources/default_schema/com.system76.CosmicTheme.Light.Builder/v2/font b/resources/default_schema/com.system76.CosmicTheme.Light.Builder/v2/font
+index ae63b8e..753cfa8 100644
+--- a/resources/default_schema/com.system76.CosmicTheme.Light.Builder/v2/font
++++ b/resources/default_schema/com.system76.CosmicTheme.Light.Builder/v2/font
+@@ -1,5 +1,5 @@
+ (
+-    family: "Open Sans",
++    family: "Inter",
+     weight: Normal,
+     stretch: Normal,
+     style: Normal,
+diff --git a/resources/default_schema/com.system76.CosmicTheme.Light.Builder/v2/mono_font b/resources/default_schema/com.system76.CosmicTheme.Light.Builder/v2/mono_font
+index 767565c..491cde9 100644
+--- a/resources/default_schema/com.system76.CosmicTheme.Light.Builder/v2/mono_font
++++ b/resources/default_schema/com.system76.CosmicTheme.Light.Builder/v2/mono_font
+@@ -1,5 +1,5 @@
+ (
+-    family: "Noto Sans Mono",
++    family: "Hack",
+     weight: Normal,
+     stretch: Normal,
+     style: Normal,
+diff --git a/resources/default_schema/com.system76.CosmicTheme.Light/v2/font b/resources/default_schema/com.system76.CosmicTheme.Light/v2/font
+index c43825b..0a5010a 100644
+--- a/resources/default_schema/com.system76.CosmicTheme.Light/v2/font
++++ b/resources/default_schema/com.system76.CosmicTheme.Light/v2/font
+@@ -1,5 +1,5 @@
+ (
+-    family: "Open Sans",
++    family: "Inter",
+     weight: Normal,
+     stretch: Normal,
+     style: Normal,
+diff --git a/resources/default_schema/com.system76.CosmicTheme.Light/v2/mono_font b/resources/default_schema/com.system76.CosmicTheme.Light/v2/mono_font
+index 9006084..69f33a9 100644
+--- a/resources/default_schema/com.system76.CosmicTheme.Light/v2/mono_font
++++ b/resources/default_schema/com.system76.CosmicTheme.Light/v2/mono_font
+@@ -1,5 +1,5 @@
+ (
+-    family: "Noto Sans Mono",
++    family: "Hack",
+     weight: Normal,
+     stretch: Normal,
+     style: Normal,
 -- 
 2.53.0
 
