@@ -46,6 +46,7 @@ ALL_COMPONENTS=(
   cosmic-app-library
   cosmic-idle
   cosmic-screenshot
+  cosmic-theme-bundles
   cosmic-settings
   cosmic-files
   cosmic-term
